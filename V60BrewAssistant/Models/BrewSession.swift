@@ -7,6 +7,7 @@ struct BrewSession: Identifiable, Codable {
     let coffeeGrams: Double
     let ratioValue: Double
     var rating: Int?   // 1–5 stars, optional
+    var beanId: UUID?  // linked bean from Bean Stash
 
     init(recipe: BrewRecipe) {
         self.id = UUID()

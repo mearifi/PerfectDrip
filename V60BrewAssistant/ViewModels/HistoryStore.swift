@@ -34,6 +34,18 @@ final class HistoryStore: ObservableObject {
         persist()
     }
 
+    func update(_ session: BrewSession) {
+        guard let idx = sessions.firstIndex(where: { $0.id == session.id }) else { return }
+        sessions[idx] = session
+        persist()
+    }
+
+    func linkBean(_ beanId: UUID?, to session: BrewSession) {
+        guard let idx = sessions.firstIndex(where: { $0.id == session.id }) else { return }
+        sessions[idx].beanId = beanId
+        persist()
+    }
+
     // MARK: - Persistence
 
     private func load() {

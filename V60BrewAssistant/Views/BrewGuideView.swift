@@ -1,9 +1,10 @@
 import SwiftUI
 
 struct BrewGuideView: View {
-    @EnvironmentObject var vm:       BrewViewModel
-    @EnvironmentObject var history:  HistoryStore
-    @EnvironmentObject var settings: SettingsStore
+    @EnvironmentObject var vm:        BrewViewModel
+    @EnvironmentObject var history:   HistoryStore
+    @EnvironmentObject var beanStore: BeanStore
+    @EnvironmentObject var settings:  SettingsStore
     @Environment(\.dismiss) private var dismiss
 
     @State private var showRatingSheet = false
@@ -40,8 +41,9 @@ struct BrewGuideView: View {
         }
         .sheet(isPresented: $showRatingSheet) {
             if let session = savedSession {
-                RatingSheet(session: session, settings: settings) { stars in
+                RatingSheet(session: session, settings: settings, beanStore: beanStore) { stars, beanId in
                     history.rate(session, stars: stars)
+                    if let beanId { history.linkBean(beanId, to: session) }
                     showRatingSheet = false
                 }
             }
@@ -455,30 +457,111 @@ struct BrewGuideView: View {
 // MARK: - Rating Sheet
 
 private struct RatingSheet: View {
-    let session: BrewSession
-    let settings: SettingsStore
-    let onRate: (Int) -> Void
-    @State private var stars = 0
+    let session:   BrewSession
+    let settings:  SettingsStore
+    let beanStore: BeanStore
+    let onRate: (Int, UUID?) -> Void
+
+    @State private var stars          = 0
+    @State private var selectedBeanId: UUID? = nil
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 32) {
-                Text(settings.t("guide.howWas"))
-                    .font(.brewTitle).foregroundColor(.brewText)
-                StarRatingView(rating: $stars)
-                Button(settings.t("guide.saveRating")) { onRate(stars) }
-                    .buttonStyle(BrewPrimaryButtonStyle(isEnabled: stars > 0))
-                    .disabled(stars == 0).padding(.horizontal, 24)
-                Button(settings.t("guide.skip")) { onRate(0) }
-                    .font(.brewBody).foregroundColor(.brewSecondary)
+            ScrollView {
+                VStack(spacing: 28) {
+                    // Stars
+                    VStack(spacing: 16) {
+                        Text(settings.t("guide.howWas"))
+                            .font(.brewTitle).foregroundColor(.brewText)
+                        StarRatingView(rating: $stars)
+                    }
+
+                    Divider()
+                        .background(Color.brewSeparator)
+                        .padding(.horizontal, 24)
+
+                    // Bean picker
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text(settings.t("bean.linkBean"))
+                            .font(.brewCaption)
+                            .foregroundColor(.brewSecondary)
+                            .textCase(.uppercase)
+                            .tracking(0.8)
+                            .padding(.horizontal, 24)
+
+                        if beanStore.beans.isEmpty {
+                            Text(settings.t("bean.noBeans"))
+                                .font(.brewBody)
+                                .foregroundColor(.brewSecondary)
+                                .padding(.horizontal, 24)
+                        } else {
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 10) {
+                                    // None chip
+                                    beanChip(id: nil, label: settings.t("bean.noBean"))
+
+                                    ForEach(beanStore.beans) { bean in
+                                        beanChip(
+                                            id: bean.id,
+                                            label: bean.roaster.isEmpty
+                                                ? bean.displayName
+                                                : "\(bean.roaster) · \(bean.displayName)"
+                                        )
+                                    }
+                                }
+                                .padding(.horizontal, 24)
+                                .padding(.vertical, 4)
+                            }
+                        }
+                    }
+
+                    // Actions
+                    VStack(spacing: 12) {
+                        Button(settings.t("guide.saveRating")) { onRate(stars, selectedBeanId) }
+                            .buttonStyle(BrewPrimaryButtonStyle(isEnabled: stars > 0))
+                            .disabled(stars == 0)
+                            .padding(.horizontal, 24)
+
+                        Button(settings.t("guide.skip")) { onRate(0, nil) }
+                            .font(.brewBody).foregroundColor(.brewSecondary)
+                    }
+                }
+                .padding(.top, 32)
+                .padding(.bottom, 24)
             }
-            .padding(.top, 40)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Color.brewBackground.ignoresSafeArea())
             .navigationTitle(settings.t("guide.rateTitle"))
             .navigationBarTitleDisplayMode(.inline)
         }
-        .presentationDetents([.medium])
+        .presentationDetents([.medium, .large])
+        .presentationDragIndicator(.visible)
+    }
+
+    private func beanChip(id: UUID?, label: String) -> some View {
+        let isSelected = selectedBeanId == id
+        return Button {
+            selectedBeanId = id
+        } label: {
+            HStack(spacing: 6) {
+                if isSelected {
+                    Image(systemName: "checkmark")
+                        .font(.system(size: 11, weight: .bold))
+                }
+                Text(label)
+                    .font(.system(size: 13, weight: .medium, design: .rounded))
+                    .lineLimit(1)
+            }
+            .foregroundColor(isSelected ? .white : .brewText)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
+            .background(
+                Capsule()
+                    .fill(isSelected ? Color.brewBrown : Color.brewCard)
+                    .shadow(color: .brewBrown.opacity(isSelected ? 0.2 : 0.06), radius: 4, y: 2)
+            )
+        }
+        .buttonStyle(.plain)
     }
 }
 
@@ -490,6 +573,7 @@ private struct RatingSheet: View {
         BrewGuideView()
             .environmentObject(vm)
             .environmentObject(HistoryStore())
+            .environmentObject(BeanStore())
             .environmentObject(SettingsStore())
     }
 }

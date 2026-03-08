@@ -35,3 +35,5 @@ targets:
           - UIInterfaceOrientationPortrait
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
+        NSCameraUsageDescription: "PerfectDrip uses your camera to scan coffee bag labels and automatically extract bean information."
+        NSPhotoLibraryUsageDescription: "PerfectDrip accesses your photos to scan coffee bag labels and identify bean details."

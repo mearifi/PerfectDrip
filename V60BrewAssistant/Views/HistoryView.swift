@@ -1,8 +1,9 @@
 import SwiftUI
 
 struct HistoryView: View {
-    @EnvironmentObject var history:  HistoryStore
-    @EnvironmentObject var settings: SettingsStore
+    @EnvironmentObject var history:   HistoryStore
+    @EnvironmentObject var beanStore: BeanStore
+    @EnvironmentObject var settings:  SettingsStore
     @Environment(\.dismiss) private var dismiss
 
     @State private var showClearAlert = false
@@ -98,6 +99,22 @@ struct HistoryView: View {
                     StarRatingReadOnly(rating: rating)
                 }
             }
+
+            // Linked bean
+            if let beanId = session.beanId, let bean = beanStore.bean(with: beanId) {
+                HStack(spacing: 5) {
+                    Image(systemName: "bag.fill")
+                        .font(.system(size: 10))
+                        .foregroundColor(.brewBrown)
+                    Text(bean.roaster.isEmpty
+                         ? bean.displayName
+                         : "\(bean.roaster) · \(bean.displayName)")
+                        .font(.system(size: 11, weight: .medium, design: .rounded))
+                        .foregroundColor(.brewBrown)
+                        .lineLimit(1)
+                }
+                .padding(.top, 2)
+            }
         }
         .padding(14)
         .background(
@@ -124,5 +141,6 @@ struct HistoryView: View {
 #Preview {
     HistoryView()
         .environmentObject(HistoryStore())
+        .environmentObject(BeanStore())
         .environmentObject(SettingsStore())
 }

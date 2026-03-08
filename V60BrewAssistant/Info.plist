@@ -18,6 +18,10 @@
 	<string>1.0</string>
 	<key>CFBundleVersion</key>
 	<string>1</string>
+	<key>NSCameraUsageDescription</key>
+	<string>PerfectDrip uses your camera to scan coffee bag labels and automatically extract bean information.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>PerfectDrip accesses your photos to scan coffee bag labels and identify bean details.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

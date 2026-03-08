@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		0D9964CAC9E3989087C0B48E /* PourStage.swift in Sources */ = {isa = PBXBuildFile; fileRef = EECFEDECAE713D61F88DBC40 /* PourStage.swift */; };
+		19F4040E8819C1A49FA9EA86 /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3973F3F6EBB0E0638156AAAA /* ImagePicker.swift */; };
 		231C9F8D673148D5C5CFD89B /* BrewGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC287BC770F22C361221B48E /* BrewGuideView.swift */; };
 		285DCD4474F06441713D1EFE /* BrewRatio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 531C0CDF5E1C1AB38FE9E049 /* BrewRatio.swift */; };
 		2E76B6EAF64801124B2EB72E /* StarRatingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5AAA3CAE05F6B56EA7D8EEA /* StarRatingView.swift */; };
@@ -17,34 +18,45 @@
 		59280903F666E93FDE441940 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E167CFB4FBF51985873142A2 /* HistoryView.swift */; };
 		7058D239B20E14E844B53213 /* ProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FD1C4C24E5C44D4CCA6216E /* ProfileStore.swift */; };
 		86814DDE26AC6181FFDD75B7 /* HistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3336783473C2D2F3510AA66 /* HistoryStore.swift */; };
+		87BA2660547321F3EBCEA661 /* BeanStashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C58602A724757B73C9F1906 /* BeanStashView.swift */; };
+		AC47F9E6FDFF5B8B3C7F38C0 /* BeanEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBE1DC9C71B66D0D05775C11 /* BeanEditorView.swift */; };
 		B426026033D4B6919B507ABC /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69DD45EE31AAF7ADF4AA31AD /* Theme.swift */; };
 		B55DE25E8F81D99007C711DB /* ResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B36CCCC94643DB65E1CE399 /* ResultsView.swift */; };
 		B6B93A327421C8B12258F1DC /* InfoCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCCE9C7F4C47483F65D3D9DB /* InfoCard.swift */; };
 		BBF2B6718176B48784CD54D9 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 893F9389BBED35222A263CAA /* SettingsView.swift */; };
 		CF2B2A63EBDB0B8EEEFCE07B /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89D165C9191701C82EA07DE6 /* HomeView.swift */; };
+		D9832045B3E39D1CD6DB6462 /* CoffeeBean.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DEACA7930A836BD847EA7D7 /* CoffeeBean.swift */; };
 		DDF13C9B0D28C4D44168B27C /* ProfileEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC55DE2419659054946D081 /* ProfileEditorView.swift */; };
 		E5F9E68DFFAA8D78F13F7B14 /* BrewRecipe.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2A0003A06F1399FEFCE46BB /* BrewRecipe.swift */; };
+		E68D974938CDB45DB3A25511 /* BeanScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B1BCF0C62EBEECA0F5A11E7 /* BeanScanner.swift */; };
 		EB0CA1DE962718E09B353F61 /* BrewProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FD45469287FB3337F1DD22B /* BrewProfile.swift */; };
 		EBEF1CCFC7C8289D8BC109E3 /* V60BrewAssistantApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A339B08E76F11D3804865666 /* V60BrewAssistantApp.swift */; };
+		EE2DCC67919165D61E51FFE2 /* BeanStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D4785F9808D49C2121C84AF /* BeanStore.swift */; };
 		F242D041CAA2935CFC9F0C3E /* BrewViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0503938EC1A530864F8BC476 /* BrewViewModel.swift */; };
 		FE597570DCD00A4EECFB29E3 /* BrewSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 800433F995FF68F9F008329C /* BrewSession.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		0503938EC1A530864F8BC476 /* BrewViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewViewModel.swift; sourceTree = "<group>"; };
+		1C58602A724757B73C9F1906 /* BeanStashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeanStashView.swift; sourceTree = "<group>"; };
+		1D4785F9808D49C2121C84AF /* BeanStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeanStore.swift; sourceTree = "<group>"; };
 		1FD1C4C24E5C44D4CCA6216E /* ProfileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileStore.swift; sourceTree = "<group>"; };
+		3973F3F6EBB0E0638156AAAA /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
 		3B36CCCC94643DB65E1CE399 /* ResultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultsView.swift; sourceTree = "<group>"; };
+		4B1BCF0C62EBEECA0F5A11E7 /* BeanScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeanScanner.swift; sourceTree = "<group>"; };
 		531C0CDF5E1C1AB38FE9E049 /* BrewRatio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewRatio.swift; sourceTree = "<group>"; };
 		5804D5B67D0D02B1DF608168 /* InputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputView.swift; sourceTree = "<group>"; };
 		5E2BE13C3A151BA64EF770FA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		5EC55DE2419659054946D081 /* ProfileEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileEditorView.swift; sourceTree = "<group>"; };
 		69DD45EE31AAF7ADF4AA31AD /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		6FD45469287FB3337F1DD22B /* BrewProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewProfile.swift; sourceTree = "<group>"; };
+		7DEACA7930A836BD847EA7D7 /* CoffeeBean.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoffeeBean.swift; sourceTree = "<group>"; };
 		800433F995FF68F9F008329C /* BrewSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewSession.swift; sourceTree = "<group>"; };
 		893F9389BBED35222A263CAA /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		89D165C9191701C82EA07DE6 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		8AA7FE2699E3B68FADC87084 /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
 		A339B08E76F11D3804865666 /* V60BrewAssistantApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = V60BrewAssistantApp.swift; sourceTree = "<group>"; };
+		BBE1DC9C71B66D0D05775C11 /* BeanEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeanEditorView.swift; sourceTree = "<group>"; };
 		C3336783473C2D2F3510AA66 /* HistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryStore.swift; sourceTree = "<group>"; };
 		D481AF431B51C1EAA3603495 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		D5AAA3CAE05F6B56EA7D8EEA /* StarRatingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarRatingView.swift; sourceTree = "<group>"; };
@@ -60,6 +72,8 @@
 		120CD0558A6412B8083560E8 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				BBE1DC9C71B66D0D05775C11 /* BeanEditorView.swift */,
+				1C58602A724757B73C9F1906 /* BeanStashView.swift */,
 				EC287BC770F22C361221B48E /* BrewGuideView.swift */,
 				E167CFB4FBF51985873142A2 /* HistoryView.swift */,
 				89D165C9191701C82EA07DE6 /* HomeView.swift */,
@@ -79,6 +93,7 @@
 				D481AF431B51C1EAA3603495 /* Info.plist */,
 				A339B08E76F11D3804865666 /* V60BrewAssistantApp.swift */,
 				BF80EFCEAFD7437550EC3845 /* Models */,
+				C66DA98EBFA8EF972D308AAE /* Utilities */,
 				85F13D02FFBEE87EE513D9A9 /* ViewModels */,
 				120CD0558A6412B8083560E8 /* Views */,
 			);
@@ -104,6 +119,7 @@
 		85F13D02FFBEE87EE513D9A9 /* ViewModels */ = {
 			isa = PBXGroup;
 			children = (
+				1D4785F9808D49C2121C84AF /* BeanStore.swift */,
 				0503938EC1A530864F8BC476 /* BrewViewModel.swift */,
 				C3336783473C2D2F3510AA66 /* HistoryStore.swift */,
 				1FD1C4C24E5C44D4CCA6216E /* ProfileStore.swift */,
@@ -115,6 +131,7 @@
 		996C92D269D837D8AB10409D /* Components */ = {
 			isa = PBXGroup;
 			children = (
+				3973F3F6EBB0E0638156AAAA /* ImagePicker.swift */,
 				FCCE9C7F4C47483F65D3D9DB /* InfoCard.swift */,
 				D5AAA3CAE05F6B56EA7D8EEA /* StarRatingView.swift */,
 				69DD45EE31AAF7ADF4AA31AD /* Theme.swift */,
@@ -129,9 +146,18 @@
 				531C0CDF5E1C1AB38FE9E049 /* BrewRatio.swift */,
 				E2A0003A06F1399FEFCE46BB /* BrewRecipe.swift */,
 				800433F995FF68F9F008329C /* BrewSession.swift */,
+				7DEACA7930A836BD847EA7D7 /* CoffeeBean.swift */,
 				EECFEDECAE713D61F88DBC40 /* PourStage.swift */,
 			);
 			path = Models;
+			sourceTree = "<group>";
+		};
+		C66DA98EBFA8EF972D308AAE /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				4B1BCF0C62EBEECA0F5A11E7 /* BeanScanner.swift */,
+			);
+			path = Utilities;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -204,15 +230,21 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AC47F9E6FDFF5B8B3C7F38C0 /* BeanEditorView.swift in Sources */,
+				E68D974938CDB45DB3A25511 /* BeanScanner.swift in Sources */,
+				87BA2660547321F3EBCEA661 /* BeanStashView.swift in Sources */,
+				EE2DCC67919165D61E51FFE2 /* BeanStore.swift in Sources */,
 				231C9F8D673148D5C5CFD89B /* BrewGuideView.swift in Sources */,
 				EB0CA1DE962718E09B353F61 /* BrewProfile.swift in Sources */,
 				285DCD4474F06441713D1EFE /* BrewRatio.swift in Sources */,
 				E5F9E68DFFAA8D78F13F7B14 /* BrewRecipe.swift in Sources */,
 				FE597570DCD00A4EECFB29E3 /* BrewSession.swift in Sources */,
 				F242D041CAA2935CFC9F0C3E /* BrewViewModel.swift in Sources */,
+				D9832045B3E39D1CD6DB6462 /* CoffeeBean.swift in Sources */,
 				86814DDE26AC6181FFDD75B7 /* HistoryStore.swift in Sources */,
 				59280903F666E93FDE441940 /* HistoryView.swift in Sources */,
 				CF2B2A63EBDB0B8EEEFCE07B /* HomeView.swift in Sources */,
+				19F4040E8819C1A49FA9EA86 /* ImagePicker.swift in Sources */,
 				B6B93A327421C8B12258F1DC /* InfoCard.swift in Sources */,
 				39A9E0134E061010262953B7 /* InputView.swift in Sources */,
 				0D9964CAC9E3989087C0B48E /* PourStage.swift in Sources */,

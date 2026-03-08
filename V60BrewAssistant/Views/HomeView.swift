@@ -4,10 +4,12 @@ struct HomeView: View {
     @EnvironmentObject var vm:           BrewViewModel
     @EnvironmentObject var history:      HistoryStore
     @EnvironmentObject var profileStore: ProfileStore
+    @EnvironmentObject var beanStore:    BeanStore
     @EnvironmentObject var settings:     SettingsStore
 
     @State private var showInput      = false
     @State private var showHistory    = false
+    @State private var showBeanStash  = false
     @State private var showNewProfile = false
     @State private var showSettings   = false
     @State private var editingProfile: BrewProfile? = nil
@@ -35,6 +37,12 @@ struct HomeView: View {
                         }
                         .padding(.horizontal, 24)
 
+                        // Bean Stash entry
+                        beanStashButton
+                            .padding(.horizontal, 24)
+                            .padding(.top, 14)
+
+                        // History link
                         if !history.sessions.isEmpty {
                             Button { showHistory = true } label: {
                                 Label(
@@ -44,7 +52,7 @@ struct HomeView: View {
                                 .font(.brewBody)
                                 .foregroundColor(.brewSecondary)
                             }
-                            .padding(.top, 24)
+                            .padding(.top, 16)
                         }
 
                         Spacer(minLength: 40)
@@ -53,6 +61,7 @@ struct HomeView: View {
             }
             .navigationDestination(isPresented: $showInput) { InputView() }
             .sheet(isPresented: $showHistory)    { HistoryView() }
+            .sheet(isPresented: $showBeanStash)  { BeanStashView() }
             .sheet(isPresented: $showNewProfile) { ProfileEditorView() }
             .sheet(isPresented: $showSettings)   { SettingsView() }
             .sheet(item: $editingProfile) { profile in ProfileEditorView(existing: profile) }
@@ -220,6 +229,49 @@ struct HomeView: View {
         }
     }
 
+    // MARK: - Bean Stash Button
+
+    private var beanStashButton: some View {
+        Button { showBeanStash = true } label: {
+            HStack(spacing: 16) {
+                ZStack {
+                    Circle()
+                        .fill(Color.brewBrown.opacity(0.12))
+                        .frame(width: 48, height: 48)
+                    Image(systemName: "bag.fill")
+                        .font(.system(size: 20, weight: .semibold))
+                        .foregroundColor(.brewBrown)
+                }
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(spacing: 6) {
+                        Text(settings.t("bean.stash"))
+                            .font(.brewHeadline).foregroundColor(.brewText)
+                        if !beanStore.beans.isEmpty {
+                            Text("\(beanStore.beans.count)")
+                                .font(.system(size: 11, weight: .semibold, design: .rounded))
+                                .foregroundColor(.white)
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 2)
+                                .background(Capsule().fill(Color.brewBrown))
+                        }
+                    }
+                    Text(settings.t("bean.stashSub"))
+                        .font(.brewCaption).foregroundColor(.brewSecondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.forward")
+                    .font(.system(size: 14, weight: .semibold)).foregroundColor(.brewSecondary)
+            }
+            .padding(18)
+            .background(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .fill(Color.brewCard)
+                    .shadow(color: .brewBrown.opacity(0.1), radius: 6, y: 3)
+            )
+        }
+        .buttonStyle(.plain)
+    }
+
     // MARK: - Mode button
 
     private func modeButton(title: String, subtitle: String,
@@ -259,5 +311,6 @@ struct HomeView: View {
         .environmentObject(BrewViewModel())
         .environmentObject(HistoryStore())
         .environmentObject(ProfileStore())
+        .environmentObject(BeanStore())
         .environmentObject(SettingsStore())
 }
